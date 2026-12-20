@@ -11,11 +11,34 @@
     </a>
   </div>
 </header>
+{%- capture nav_links -%}
+/|Startseite;/ansprechpartner/|Ansprechpartner;/mitgliedschaft/|Mitgliedschaft;/unser-platz/|Unser Platz;/termine/|Termine;/hallenfliegen/|Hallenfliegen
+{%- endcapture -%}
+{%- assign nav_items = nav_links | split: ";" -%}
+{%- assign nav_current = "" -%}
+{%- capture nav_html -%}
+{%- for item in nav_items -%}
+  {%- assign parts = item | split: "|" -%}
+  {%- if page.url == parts[0] -%}
+    {%- assign nav_current = parts[1] %}
+    <a href="{{ parts[0] | relative_url }}" aria-current="page">{{ parts[1] }}</a>
+  {%- else %}
+    <a href="{{ parts[0] | relative_url }}">{{ parts[1] }}</a>
+  {%- endif -%}
+{%- endfor -%}
+{%- endcapture %}
 <nav class="simplenav">
-  <a href="/">Startseite</a>
-  <a href="/ansprechpartner/">Ansprechpartner</a>
-  <a href="/mitgliedschaft/">Mitgliedschaft</a>
-  <a href="/unser-platz/">Unser Platz</a>
-  <a href="/termine/">Termine</a>
-  <a href="/hallenfliegen">Hallenfliegen</a>
+  {%- comment %} Desktop: alle Links nebeneinander {% endcomment %}
+  <div class="nav-desktop">{{ nav_html }}
+  </div>
+  {%- comment %} Handy: Burger-Menü, klappt als Glas-Overlay über den Inhalt auf {% endcomment %}
+  <details class="nav-mobile">
+    <summary>
+      <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span>Menü</span>
+      <span class="current">{{ nav_current }}</span>
+    </summary>
+    <div class="nav-list">{{ nav_html }}
+    </div>
+  </details>
 </nav>
