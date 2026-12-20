@@ -19,7 +19,7 @@ jobs:
       - name: 👉 Checkout
         uses: actions/checkout@v7
       - name: 🌱 Setup Ruby
-        uses: ruby/setup-ruby@v1.336.0
+        uses: ruby/setup-ruby@v1.349.0
         with:
           ruby-version: '3.4' # newer runner images only ship the latest 3.4.x patch release
           bundler-cache: true # runs 'bundle install' and caches installed gems automatically
